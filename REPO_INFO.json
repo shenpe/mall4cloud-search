@@ -1,0 +1,19 @@
+{
+  "name": "mall4cloud-search",
+  "system": "mall4cloud",
+  "role": "SERVICE",
+  "description": "搜索服务：Elasticsearch 检索与 Canal 消息消费（商品/订单索引同步）。",
+  "techStack": "Java 17 / Spring Boot 4.0.3 / Spring Cloud / Elasticsearch / RocketMQ",
+  "isEntry": false,
+  "allowAgentModify": true,
+  "buildCommand": "mvn -q -DskipTests package",
+  "testCommand": "mvn -q test",
+  "dependsOn": [
+    "mall4cloud-common-api"
+  ],
+  "modules": [
+    "mall4cloud-search"
+  ],
+  "language": "Java",
+  "port": 9108
+}
