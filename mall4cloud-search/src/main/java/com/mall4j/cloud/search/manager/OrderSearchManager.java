@@ -251,6 +251,11 @@ public class OrderSearchManager {
             boolQueryBuilder.filter(QueryBuilders.termQuery("deliveryType", param.getDeliveryType()));
         }
 
+        // 关闭原因 1：超时未支付 4：买家取消；为 null 或 0 时视为未指定，不进行过滤
+        if (Objects.nonNull(param.getCloseType()) && !Objects.equals(param.getCloseType(), 0)) {
+            boolQueryBuilder.filter(QueryBuilders.termQuery("closeType", param.getCloseType()));
+        }
+
     }
 
 }
