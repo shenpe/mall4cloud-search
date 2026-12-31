@@ -519,6 +519,23 @@ public class ProductSearchManager {
             }
             boolQueryBuilder.filter(rangeQueryBuilder);
         }
+
+        // 库存区间
+        if(param.getMinStock() != null || param.getMaxStock() != null){
+            // 非法区间直接拒绝，不执行es查询
+            if(param.getMinStock() != null && param.getMaxStock() != null
+                    && param.getMinStock() > param.getMaxStock()){
+                throw new Mall4cloudException("库存区间不合法，最低库存不能大于最高库存");
+            }
+            RangeQueryBuilder rangeQueryBuilder = QueryBuilders.rangeQuery(EsConstant.STOCK);
+            if(param.getMinStock() != null){
+                rangeQueryBuilder.gte(param.getMinStock());
+            }
+            if(param.getMaxStock() != null){
+                rangeQueryBuilder.lte(param.getMaxStock());
+            }
+            boolQueryBuilder.filter(rangeQueryBuilder);
+        }
     }
 
     private void categoryFilterQuery(ProductSearchDTO param, BoolQueryBuilder boolQueryBuilder){

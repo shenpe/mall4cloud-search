@@ -20,6 +20,7 @@ public interface EsConstant {
     String SALE_NUM = "saleNum";
     String PRICE_FEE = "priceFee";
     String HAS_STOCK = "hasStock";
+    String STOCK = "stock";
     String SELLING_POINT = "sellingPoint";
 
     /**
