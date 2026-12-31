@@ -43,6 +43,8 @@ public class ProductSearchController {
     @Operation(summary = "商品信息列表-包含spu、品牌、分类、属性和店铺信息" , description = "spu列表-包含spu、品牌、分类、属性和店铺信息")
     public ServerResponseEntity<EsPageVO<ProductSearchVO>> page(@Valid EsPageDTO pageDTO, ProductSearchDTO productSearchDTO) {
         productSearchDTO.setSpuStatus(StatusEnum.ENABLE.value());
+        // 用户端搜索仅展示营业中店铺的商品，停业中/已删除店铺商品不出现
+        productSearchDTO.setShopStatus(StatusEnum.ENABLE.value());
         EsPageVO<ProductSearchVO> searchPage = productSearchManager.page(pageDTO, productSearchDTO);
         loadShopData(searchPage.getList());
         return ServerResponseEntity.success(searchPage);
@@ -52,6 +54,8 @@ public class ProductSearchController {
     @Operation(summary = "商品信息列表-包含spu信息" , description = "商品信息列表-包含spu信息")
     public ServerResponseEntity<EsPageVO<ProductSearchVO>> simplePage(@Valid EsPageDTO pageDTO, ProductSearchDTO productSearchDTO) {
         productSearchDTO.setSpuStatus(StatusEnum.ENABLE.value());
+        // 用户端搜索仅展示营业中店铺的商品，停业中/已删除店铺商品不出现
+        productSearchDTO.setShopStatus(StatusEnum.ENABLE.value());
         EsPageVO<ProductSearchVO> searchPage =  productSearchManager.simplePage(pageDTO, productSearchDTO);
         loadShopData(searchPage.getList());
         return ServerResponseEntity.success(searchPage);

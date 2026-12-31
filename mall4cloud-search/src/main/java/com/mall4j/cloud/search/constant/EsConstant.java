@@ -15,6 +15,10 @@ public interface EsConstant {
     String SPU_ID = "spuId";
     String SPU_NAME = "spuName";
     String SPU_STATUS = "spuStatus";
+    /**
+     * 店铺营业状态（1 营业中 / 0 停业中）
+     */
+    String SHOP_STATUS = "shopStatus";
     String TAGS = "tags";
     String TAG_ID = TAGS + ".tagId";
     String SALE_NUM = "saleNum";
