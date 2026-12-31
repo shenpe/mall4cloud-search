@@ -441,6 +441,11 @@ public class ProductSearchManager {
             boolQueryBuilder.filter(QueryBuilders.termQuery(EsConstant.SHOP_ID, param.getShopId()));
         }
 
+        // 店铺营业状态：用户端仅展示营业中店铺商品，平台端/商家端不传该条件保持全量可见
+        if(Objects.nonNull(param.getShopStatus())){
+            boolQueryBuilder.filter(QueryBuilders.termQuery(EsConstant.SHOP_STATUS, param.getShopStatus()));
+        }
+
         // spu状态
         List<Integer> statusList = new ArrayList<>();
         if (Objects.nonNull(param.getSpuStatus())) {
@@ -609,6 +614,8 @@ public class ProductSearchManager {
      * @return 搜索结果
      */
     public EsPageVO<SpuAdminVO> adminPage(EsPageDTO pageDTO, ProductSearchDTO productSearchDTO) {
+        // 平台端/商家端管理搜索保持全量可见，不因店铺停业过滤
+        productSearchDTO.setShopStatus(null);
         loadSpuStatus(productSearchDTO);
         EsPageVO<SpuAdminVO> result = new EsPageVO<>();
         SearchResponse response = pageSearchResult(pageDTO, productSearchDTO, Boolean.FALSE);
